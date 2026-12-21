@@ -1,0 +1,46 @@
+name: Refresh adoption figures
+
+# Rewrites the Adoption block of README.md once a day with live npm, Hugging Face
+# and GitHub numbers. Nothing else in the README is touched, and the script exits
+# without writing if any API call fails, so a rate limit cannot blank the figures.
+
+on:
+  schedule:
+    - cron: "50 3 * * *" # 03:50 UTC every day
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Collect figures
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/gen-impact.py
+
+      - name: Commit if the figures moved
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- README.md; then
+            echo "No change."
+          else
+            git add README.md
+            git commit -m "Adoption: refresh figures ($(date -u +%Y-%m-%d))"
+            git push
+          fi
