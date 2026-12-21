@@ -33,10 +33,10 @@
 
 | | Downloads | Top items |
 |---|---:|---|
-| Models | **981** | bert-base-multilingual-uncased-temperature-cls 509 · Letz-MT-Llama-3.2-3B (6 language pairs) 472 |
-| Datasets | **5,203** | FineSightBench-Large 2,635 · finer-139 (3 variants) 988 · real-v-tsfm 911 |
+| Models | **983** | bert-base-multilingual-uncased-temperature-cls 509 · Letz-MT-Llama-3.2-3B (6 language pairs) 474 |
+| Datasets | **5,220** | FineSightBench-Large 2,636 · finer-139 (3 variants) 992 · real-v-tsfm 913 |
 
-<sub>Collected automatically from the npm and Hugging Face APIs on 2026-12-21 — 4,674 npm downloads/month, 6,184 Hugging Face downloads, 2 likes.</sub>
+<sub>Collected automatically from the npm and Hugging Face APIs on 2026-12-21 — 4,674 npm downloads/month, 6,203 Hugging Face downloads, 2 likes.</sub>
 
 <!-- impact:end -->
 
@@ -74,14 +74,14 @@ I also keep a working fork of [Awesome-Kindle](https://github.com/DobricLilujun/
 
 ## 📄 Publications
 
-Peer-reviewed, published work. Venues checked against [Google Scholar](https://scholar.google.com/citations?user=Bng_-McAAAAJ).
+Peer-reviewed, published work. Venues, pages and DOIs checked against the proceedings (ACL Anthology, IEEE Xplore, AAAI / CCNC / CNSM).
 
-1. **ModelMatch: A Lightweight Passive Token-based Fingerprinting of LLMs** — *CNSM 2026 · MAGIC workshop* — N. Liénard, L. Sleem, J. François, L. Lavaur, **L. Li** — [program](https://cnsm-conf.org/2026/program.html)
-2. **Do Large Language Models Grasp The Grammar? Evidence from Grammar-Book-Guided Probing in Luxembourgish** — *LREC 2026, pp. 11552–11561* — [paper](https://aclanthology.org/2026.lrec-1.904/) · [code](https://github.com/DobricLilujun/GBGP) · [data](https://huggingface.co/datasets/Volavion/ltz_grammar_eval)
-3. **Uncovering Zero-Shot Generalization Gaps in Time-Series Foundation Models Using Real-World Videos** — *AAAI 2026 (AI4TS) · NeurIPS 2025 BERT²TS workshop, Oral* — [paper](https://arxiv.org/abs/2509.26347) · [code](https://github.com/DobricLilujun/benchmarking_nature_tsfm) · [data](https://huggingface.co/datasets/Volavion/real-v-tsfm)
-4. **NegBLEURT Forest: Leveraging Inconsistencies for Detecting Jailbreak Attacks** — *IEEE CCNC 2026* — [paper](https://arxiv.org/abs/2511.11784) · [code](https://github.com/DobricLilujun/jailbreaktester)
-5. **Are Small Language Models the Silver Bullet to Low-Resource Languages Machine Translation?** — *LoResMT Workshop @ EACL 2026, pp. 1–26* — [paper](https://aclanthology.org/2026.loresmt-1.1/) · [code](https://github.com/DobricLilujun/mt_luxembourgish) · [models](https://huggingface.co/Volavion/models?search=Letz-MT)
-6. **Temporal-Spatial Tubelet Embedding for Cloud-Robust MSI Reconstruction using MSI-SAR Fusion** — *ISPRS Annals of the Photogrammetry, Remote Sensing and Spatial Information Sciences, 2025* — [paper](https://arxiv.org/abs/2512.09471)
-7. **Small Language Models in the Real World: Insights from Industrial Text Classification** — *ACL 2025, 63rd Annual Meeting (Industry Track)* — [paper](https://aclanthology.org/2025.acl-industry.68/) · [code](https://github.com/DobricLilujun/agentCLS)
-8. **Exploring the Impact of Temperature on Large Language Models: Hot or Cold?** — *Procedia Computer Science 264, 242–251, 2025* — [paper](https://www.sciencedirect.com/science/article/pii/S1877050925021854) · [code](https://github.com/DobricLilujun/temperature_eval) · [data](https://huggingface.co/datasets/Volavion/eval_temperatures_bench)
-9. **Vision Transformer-Based Time-Series Image Reconstruction for Cloud-Filling Applications** — *IEEE IGARSS 2025* — [paper](https://arxiv.org/abs/2506.19591) · [code](https://github.com/DobricLilujun/SMTS-VIT)
+1. **ModelMatch: A Lightweight Passive Token-based Fingerprinting of LLMs** — *CNSM 2026 · MAGIC workshop, 26–30 Oct 2026* — N. Liénard, L. Sleem, J. François, L. Lavaur, **L. Li** — [program](https://cnsm-conf.org/2026/program.html)
+2. **Do Large Language Models Grasp The Grammar? Evidence from Grammar-Book-Guided Probing in Luxembourgish** — *LREC 2026, Palma de Mallorca, pp. 11552–11561* — **L. Li**, Y. Song, L. Sleem, Y. Wang, Y. Xu, C. Lothritz, N. Gentile, R. State, T. F. Bissyandé, J. Klein — [paper](https://aclanthology.org/2026.lrec-1.904/) · [code](https://github.com/DobricLilujun/GBGP) · [data](https://huggingface.co/datasets/Volavion/ltz_grammar_eval)
+3. **Are Small Language Models the Silver Bullet to Low-Resource Languages Machine Translation?** — *LoResMT Workshop @ EACL 2026, Rabat, pp. 1–26* — Y. Song, **L. Li**, C. Lothritz, S. Ezzini, L. Sleem, N. Gentile, R. State et al. — [paper](https://aclanthology.org/2026.loresmt-1.1/) · [preprint](https://arxiv.org/abs/2503.24102) · [code](https://github.com/DobricLilujun/mt_luxembourgish) · [models](https://huggingface.co/Volavion/models?search=Letz-MT)
+4. **Uncovering Zero-Shot Generalization Gaps in Time-Series Foundation Models Using Real-World Videos** — *AAAI 2026 (AI4TS), Singapore · NeurIPS 2025 BERT²TS workshop, Oral* — **L. Li**, L. Sleem, Y. Wang, Y. Xu, N. Gentile, R. State — [paper](https://arxiv.org/abs/2509.26347) · [code](https://github.com/DobricLilujun/benchmarking_nature_tsfm) · [data](https://huggingface.co/datasets/Volavion/real-v-tsfm)
+5. **NegBLEURT Forest: Leveraging Inconsistencies for Detecting Jailbreak Attacks** — *IEEE CCNC 2026, Las Vegas, pp. 1–7 · DOI 10.1109/CCNC65079.2026.11366297* — L. Sleem, J. François, **L. Li**, N. Foucher, N. Gentile, R. State — [IEEE Xplore](https://ieeexplore.ieee.org/document/11366297) · [preprint](https://arxiv.org/abs/2511.11784) · [code](https://github.com/DobricLilujun/jailbreaktester)
+6. **Temporal-Spatial Tubelet Embedding for Cloud-Robust MSI Reconstruction using MSI-SAR Fusion** — *ISPRS Annals of the Photogrammetry, Remote Sensing and Spatial Information Sciences, 2025* — Y. Wang, **L. Li**, M. Yue, R. State — [paper](https://arxiv.org/abs/2512.09471)
+7. **Vision Transformer-Based Time-Series Image Reconstruction for Cloud-Filling Applications** — *IEEE IGARSS 2025, Brisbane, 3–8 Aug 2025 · DOI 10.1109/IGARSS55030.2025.11243992* — **L. Li**, Y. Wang, R. State — [IEEE Xplore](https://ieeexplore.ieee.org/document/11243992/) · [preprint](https://arxiv.org/abs/2506.19591) · [code](https://github.com/DobricLilujun/SMTS-VIT)
+8. **Small Language Models in the Real World: Insights from Industrial Text Classification** — *ACL 2025, 63rd Annual Meeting, Industry Track, Vienna, pp. 971–982* — **L. Li**, L. Sleem, N. Gentile, G. Nichil, R. State — [paper](https://aclanthology.org/2025.acl-industry.68/) · [code](https://github.com/DobricLilujun/agentCLS)
+9. **Exploring the Impact of Temperature on Large Language Models: Hot or Cold?** — *Procedia Computer Science 264, pp. 242–251, 2025* — **L. Li**, L. Sleem, N. Gentile, G. Nichil, R. State — [paper](https://www.sciencedirect.com/science/article/pii/S1877050925021854) · [code](https://github.com/DobricLilujun/temperature_eval) · [data](https://huggingface.co/datasets/Volavion/eval_temperatures_bench)
