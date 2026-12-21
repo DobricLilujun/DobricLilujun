@@ -36,20 +36,6 @@ BANNER = (
     "     .github/workflows/refresh-impact.yml (scripts/gen-impact.py). Do not hand-edit. -->"
 )
 
-# One-line description per npm package, keyed by package name.
-PACKAGE_NOTES = {
-    "pi-notify-smart": "LLM-judged human-in-the-loop notifications: a replyable email/SMS card, and the reply injected back into the exact session.",
-    "pi-ssh-remote-native": "Whole-file push/pull between a local machine and a remote SSH workspace, with server-side memory and port forwarding.",
-    "pi-sync-orca": "Live read-only transcripts of external agent runs, plus a guard against concurrent writes to a locked session.",
-}
-
-# Models that belong together on one line, keyed by id prefix.
-FAMILIES = {
-    "Letz-MT-Llama-3.2-3B": "Letz-MT-Llama-3.2-3B (%d language pairs)",
-    "finer-139": "finer-139 (%d variants)",
-}
-
-
 class FetchError(RuntimeError):
     pass
 
@@ -104,7 +90,6 @@ def collect_npm() -> tuple[list[dict], int]:
                 "version": meta["dist-tags"]["latest"],
                 "downloads_month": int(month.get("downloads", 0)),
                 "url": f"https://www.npmjs.com/package/{name}",
-                "note": PACKAGE_NOTES.get(name, "—"),
             }
         )
     packages.sort(key=lambda p: -p["downloads_month"])
@@ -137,22 +122,6 @@ def collect_huggingface() -> dict:
     return out
 
 
-def hf_top_lines(rows: list[dict], limit: int = 3) -> str:
-    """Collapse families into one line, then render the top entries."""
-    merged: list[dict] = []
-    used = set()
-    for prefix, label in FAMILIES.items():
-        group = [r for r in rows if r["id"].startswith(prefix)]
-        if len(group) > 1:
-            merged.append({"label": label % len(group), "downloads": sum(r["downloads"] for r in group)})
-            used.update(r["id"] for r in group)
-    for r in rows:
-        if r["id"] not in used:
-            merged.append({"label": r["id"], "downloads": r["downloads"]})
-    merged.sort(key=lambda m: -m["downloads"])
-    return " · ".join(f"{m['label']} {num(m['downloads'])}" for m in merged[:limit])
-
-
 # ----------------------------------------------------------------------- github
 def collect_github(token: str | None) -> dict:
     repos = get_json(
@@ -172,47 +141,35 @@ def render(packages: list[dict], npm_total: int, hf: dict, gh: dict, today: str)
     hf_models = sum(r["downloads"] for r in hf["models"])
     hf_datasets = sum(r["downloads"] for r in hf["datasets"])
     hf_total = hf_models + hf_datasets
-    likes = sum(r["likes"] for r in hf["models"] + hf["datasets"])
-    like_note = f", {num(likes)} likes" if likes else ""
 
-    lines = [
-        MARK_START,
-        BANNER,
-        "",
-        "## 📥 Adoption — packages and models I build or maintain",
-        "",
-        "<p align=\"center\">",
-        f'  <a href="https://www.npmjs.com/~{NPM_USER}"><img src="https://img.shields.io/badge/npm-{kfmt(npm_total)}%20downloads%2Fmonth-brightgreen?style=for-the-badge&logo=npm&logoColor=white" alt="npm downloads per month" /></a>',
-        f'  <a href="https://huggingface.co/{HF_USER}"><img src="https://img.shields.io/badge/Hugging%20Face-{kfmt(hf_total)}%20downloads-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black" alt="Hugging Face downloads" /></a>',
-        f'  <a href="https://github.com/{GH_LOGIN}?tab=repositories"><img src="https://img.shields.io/badge/{gh["repos"]}%20public%20repos-{gh["stars"]}%20stars-181717?style=for-the-badge&logo=github&logoColor=white" alt="Public repositories and stars" /></a>',
-        "</p>",
-        "",
-        "### npm — creator &amp; sole maintainer",
-        "",
-        "| Package | Last month | Version | What it does |",
-        "|---|---:|---|---|",
-    ]
-    for p in packages:
-        lines.append(
-            f"| [{p['name']}]({p['url']}) | **{num(p['downloads_month'])}** | `{p['version']}` | {p['note']} |"
-        )
+    npm_bits = " &middot; ".join(
+        f'[{p["name"]}]({p["url"]}) **{num(p["downloads_month"])}/mo**' for p in packages
+    )
+    hf_bits = " &middot; ".join(
+        [
+            f'**{len(hf["models"])} models** {num(hf_models)}',
+            f'**{len(hf["datasets"])} datasets** {num(hf_datasets)}',
+        ]
+    )
 
-    lines += [
-        "",
-        f"### Hugging Face — [{HF_USER}](https://huggingface.co/{HF_USER}) · "
-        f"{len(hf['models'])} models · {len(hf['datasets'])} datasets",
-        "",
-        "| | Downloads | Top items |",
-        "|---|---:|---|",
-        f"| Models | **{num(hf_models)}** | {hf_top_lines(hf['models'])} |",
-        f"| Datasets | **{num(hf_datasets)}** | {hf_top_lines(hf['datasets'])} |",
-        "",
-        f"<sub>Collected automatically from the npm and Hugging Face APIs on {today} — "
-        f"{num(npm_total)} npm downloads/month, {num(hf_total)} Hugging Face downloads{like_note}.</sub>",
-        "",
-        MARK_END,
-    ]
-    return "\n".join(lines)
+    return "\n".join(
+        [
+            MARK_START,
+            "<!-- Regenerated daily by .github/workflows/refresh-impact.yml (scripts/gen-impact.py). -->",
+            "<p align=\"center\">",
+            f'  <img alt="npm downloads" src="https://img.shields.io/badge/npm-{kfmt(npm_total)}%20downloads%2Fmonth-brightgreen?style=flat-square&logo=npm&logoColor=white" />&nbsp;',
+            f'  <img alt="Hugging Face downloads" src="https://img.shields.io/badge/Hugging%20Face-{kfmt(hf_total)}%20downloads-FFD21E?style=flat-square&logo=huggingface&logoColor=black" />&nbsp;',
+            f'  <img alt="repositories" src="https://img.shields.io/badge/{gh["repos"]}%20repos-{gh["stars"]}%20stars-181717?style=flat-square&logo=github&logoColor=white" />',
+            "</p>",
+            "",
+            f"**npm** (creator &amp; maintainer) &mdash; {npm_bits}",
+            "",
+            f"**Hugging Face** [{HF_USER}](https://huggingface.co/{HF_USER}) &mdash; {hf_bits} downloads",
+            "",
+            f"<sub>Figures pulled from the npm and Hugging Face APIs on {today}.</sub>",
+            MARK_END,
+        ]
+    )
 
 
 def main() -> None:
