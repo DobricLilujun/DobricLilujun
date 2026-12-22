@@ -22,7 +22,7 @@
 
 **Hugging Face** [Volavion](https://huggingface.co/Volavion) &mdash; **7 models** 983 &middot; **8 datasets** 5,220 downloads
 
-<sub>Figures pulled from the npm and Hugging Face APIs on 2026-12-21.</sub>
+<sub>Figures pulled from the npm and Hugging Face APIs on 2026-12-22.</sub>
 <!-- impact:end -->
 
 ## Open source
