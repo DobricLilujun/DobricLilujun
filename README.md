@@ -18,11 +18,11 @@
   <img alt="repositories" src="https://img.shields.io/badge/66%20repos-19%20stars-181717?style=flat-square&logo=github&logoColor=white" />
 </p>
 
-**npm** (creator &amp; maintainer) &mdash; [pi-notify-smart](https://www.npmjs.com/package/pi-notify-smart) **3,074/mo** &middot; [pi-ssh-remote-native](https://www.npmjs.com/package/pi-ssh-remote-native) **1,244/mo** &middot; [pi-sync-orca](https://www.npmjs.com/package/pi-sync-orca) **370/mo**
+**npm** (creator &amp; maintainer) &mdash; [pi-notify-smart](https://www.npmjs.com/package/pi-notify-smart) **3,083/mo** &middot; [pi-ssh-remote-native](https://www.npmjs.com/package/pi-ssh-remote-native) **1,257/mo** &middot; [pi-sync-orca](https://www.npmjs.com/package/pi-sync-orca) **376/mo**
 
-**Hugging Face** [Volavion](https://huggingface.co/Volavion) &mdash; **7 models** 983 &middot; **8 datasets** 5,242 downloads
+**Hugging Face** [Volavion](https://huggingface.co/Volavion) &mdash; **7 models** 985 &middot; **8 datasets** 5,248 downloads
 
-<sub>Figures pulled from the npm and Hugging Face APIs on 2026-12-23.</sub>
+<sub>Figures pulled from the npm and Hugging Face APIs on 2026-12-24.</sub>
 <!-- impact:end -->
 
 ## Open source
