@@ -13,16 +13,16 @@
 <!-- impact:start -->
 <!-- Regenerated daily by .github/workflows/refresh-impact.yml (scripts/gen-impact.py). -->
 <p align="center">
-  <img alt="npm downloads" src="https://img.shields.io/badge/npm-6.4k%20downloads%2Fmonth-brightgreen?style=flat-square&logo=npm&logoColor=white" />&nbsp;
+  <img alt="npm downloads" src="https://img.shields.io/badge/npm-6.6k%20downloads%2Fmonth-brightgreen?style=flat-square&logo=npm&logoColor=white" />&nbsp;
   <img alt="Hugging Face downloads" src="https://img.shields.io/badge/Hugging%20Face-6.9k%20downloads-FFD21E?style=flat-square&logo=huggingface&logoColor=black" />&nbsp;
   <img alt="repositories" src="https://img.shields.io/badge/68%20repos-19%20stars-181717?style=flat-square&logo=github&logoColor=white" />
 </p>
 
-**npm** (creator &amp; maintainer) &mdash; [pi-notify-smart](https://www.npmjs.com/package/pi-notify-smart) **4,571/mo** &middot; [pi-ssh-remote-native](https://www.npmjs.com/package/pi-ssh-remote-native) **1,398/mo** &middot; [pi-sync-orca](https://www.npmjs.com/package/pi-sync-orca) **403/mo**
+**npm** (creator &amp; maintainer) &mdash; [pi-notify-smart](https://www.npmjs.com/package/pi-notify-smart) **4,830/mo** &middot; [pi-ssh-remote-native](https://www.npmjs.com/package/pi-ssh-remote-native) **1,403/mo** &middot; [pi-sync-orca](https://www.npmjs.com/package/pi-sync-orca) **404/mo**
 
-**Hugging Face** [Volavion](https://huggingface.co/Volavion) &mdash; **7 models** 1,014 &middot; **8 datasets** 5,839 downloads
+**Hugging Face** [Volavion](https://huggingface.co/Volavion) &mdash; **7 models** 1,015 &middot; **8 datasets** 5,874 downloads
 
-<sub>Figures pulled from the npm and Hugging Face APIs on 2027-01-01.</sub>
+<sub>Figures pulled from the npm and Hugging Face APIs on 2027-01-02.</sub>
 <!-- impact:end -->
 
 ## Open source
